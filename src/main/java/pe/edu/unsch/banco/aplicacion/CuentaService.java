@@ -1,11 +1,13 @@
 package pe.edu.unsch.banco.aplicacion;
 
 import pe.edu.unsch.banco.dominio.CuentaBancaria;
+import pe.edu.unsch.banco.aplicacion.puertos.CuentaUseCase;
+import pe.edu.unsch.banco.aplicacion.puertos.MovimientoRepository;
 import java.math.BigDecimal;
 import java.util.Objects;
 
 /** Casos de uso. Conserva una sola cuenta activa en memoria durante la sesión. */
-public final class CuentaService {
+public final class CuentaService implements CuentaUseCase {
     private final MovimientoRepository repositorio;
     private CuentaBancaria cuenta;
 
@@ -13,7 +15,8 @@ public final class CuentaService {
         this.repositorio = Objects.requireNonNull(repositorio, "Repositorio obligatorio");
     }
 
-    public void registrar(String titular, BigDecimal saldoInicial) {
+    @Override
+    public void registrarCuenta(String titular, BigDecimal saldoInicial) {
         if (cuenta != null) {
             throw new IllegalStateException("Ya existe una cuenta activa; no será reemplazada.");
         }
@@ -23,6 +26,12 @@ public final class CuentaService {
         cuenta = nueva;
     }
 
+    /** Alias de compatibilidad: pruebas/código del laboratorio 07-A. */
+    public void registrar(String titular, BigDecimal saldoInicial) {
+        registrarCuenta(titular, saldoInicial);
+    }
+
+    @Override
     public void depositar(BigDecimal monto) {
         CuentaBancaria activa = obtenerCuenta();
         activa.depositar(monto);
@@ -31,6 +40,7 @@ public final class CuentaService {
                 + activa.getSaldo().toPlainString());
     }
 
+    @Override
     public void retirar(BigDecimal monto) {
         CuentaBancaria activa = obtenerCuenta();
         activa.retirar(monto);
@@ -39,10 +49,12 @@ public final class CuentaService {
                 + activa.getSaldo().toPlainString());
     }
 
+    @Override
     public BigDecimal consultarSaldo() {
         return obtenerCuenta().getSaldo();
     }
 
+    @Override
     public String consultarTitular() {
         return obtenerCuenta().getTitular();
     }

@@ -3,9 +3,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>pe.edu.unsch</groupId>
-  <artifactId>banco-inicial-clean-architecture</artifactId>
+  <artifactId>banco-inicial-arquitectura-hexagonal</artifactId>
   <version>1.0.0</version>
-  <name>BancoInicial - Laboratorio 07-A Individual</name>
+  <name>BancoInicial - Laboratorio 07-B Arquitectura Hexagonal</name>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

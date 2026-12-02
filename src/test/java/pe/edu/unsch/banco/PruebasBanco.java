@@ -1,7 +1,7 @@
 package pe.edu.unsch.banco;
 
 import pe.edu.unsch.banco.aplicacion.CuentaService;
-import pe.edu.unsch.banco.infraestructura.ArchivoMovimientoRepository;
+import pe.edu.unsch.banco.infraestructura.salida.ArchivoMovimientoRepository;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
